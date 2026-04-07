@@ -1,14 +1,32 @@
 console.log("Script Started");
 
+//
+let currentNum = 1;
+
 function start() {
     console.log("click");
     //console.log(Math.random() * window.innerWidth)
+    startLevel1();
+
+}
+function startLevel1() {
+    currentNum = 1;
+    level = 1;
     setTimeout(createCircle, 500, 1);
     setTimeout(createCircle, 1000, 2);
     setTimeout(createCircle, 1500, 3);
-    
-
 }
+
+function startLevel2() {
+    currentNum = 1;
+    level = 2;
+    setTimeout(createCircle, 500, 1);
+    setTimeout(createCircle, 1000, 2);
+    setTimeout(createCircle, 1500, 3);
+    setTimeout(createCircle, 2000, 4);
+    setTimeout(createCircle, 2500, 5);
+}
+
 
 function createCircle(num) {
     //
@@ -30,7 +48,7 @@ function createCircle(num) {
     circle.style.top = getRandomY() + "px";
 
     document.body.appendChild(circle)
-    circl
+    circle.addEventListener("click",checkForRemove);
     
 }
 
@@ -48,4 +66,14 @@ function getRandomY() {
 function checkForRemove(event) {
     let circle = event.target;
     console.log(circle.innerText);
+    if (circle.innerText == currentNum) { 
+        circle.remove();
+        currentNum++;
+        if (currentNum == 4 && level1 == 2) {
+            startLevel2();
+        }
+        else if (currentNum == 6 && level1 == 2) {
+            startlevel3();
+        }
+    }
 }
